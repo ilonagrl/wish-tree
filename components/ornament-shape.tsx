@@ -15,7 +15,7 @@ export function OrnamentShape({
   const len = 6 + weight * 7; // heavier wishes hang lower
   return (
     <g transform={`scale(${scale})`}>
-      <line x1={0} y1={0} x2={0} y2={len} stroke="#d4af37" strokeWidth={1} opacity={0.8} />
+      <line x1={0} y1={0} x2={0} y2={len} stroke="#b8a2d9" strokeWidth={1} opacity={0.9} />
       <g transform={`translate(0, ${len})`}>{shape(style, color)}</g>
     </g>
   );

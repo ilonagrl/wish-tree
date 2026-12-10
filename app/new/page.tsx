@@ -45,15 +45,15 @@ export default function NewTreePage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-[#0b1530] text-[#fdf6e3]">
+    <main className="min-h-screen flex items-center justify-center p-6 bg-[#fffaf5] text-[#3d3a4b]">
       <form
         onSubmit={onSubmit}
-        className="w-full max-w-md flex flex-col gap-6 rounded-2xl border border-[#d4af37]/30 bg-[#0f1f45]/80 p-8 shadow-2xl"
+        className="w-full max-w-md flex flex-col gap-6 rounded-2xl border border-[#c3b1e1]/30 bg-white/85 p-8 shadow-xl shadow-[#c3b1e1]/30"
       >
         <div className="text-center">
           <div className="text-5xl mb-2">🎄</div>
           <h1 className="text-3xl font-bold">Start a Wish Tree</h1>
-          <p className="mt-2 text-sm text-[#fdf6e3]/70">
+          <p className="mt-2 text-sm text-[#3d3a4b]/70">
             Friends and family hang wishes for someone you love. They open
             them all at the moment you choose.
           </p>
@@ -68,7 +68,7 @@ export default function NewTreePage() {
             placeholder="Mom, Ana, Grandpa Joe…"
             value={recipient}
             onChange={(e) => setRecipient(e.target.value)}
-            className="bg-[#0b1530] border-[#d4af37]/40 text-[#fdf6e3]"
+            className="bg-[#fffaf5] border-[#c3b1e1]/40 text-[#3d3a4b]"
           />
         </div>
 
@@ -80,19 +80,19 @@ export default function NewTreePage() {
             required
             value={unlockAt}
             onChange={(e) => setUnlockAt(e.target.value)}
-            className="bg-[#0b1530] border-[#d4af37]/40 text-[#fdf6e3] [color-scheme:dark]"
+            className="bg-[#fffaf5] border-[#c3b1e1]/40 text-[#3d3a4b] [color-scheme:light]"
           />
-          <p className="text-xs text-[#fdf6e3]/60">
+          <p className="text-xs text-[#3d3a4b]/60">
             Wishes stay wrapped until then — even for you.
           </p>
         </div>
 
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {error && <p className="text-sm text-red-500">{error}</p>}
 
         <Button
           type="submit"
           disabled={loading}
-          className="bg-[#c0392b] hover:bg-[#a93226] text-white text-base h-11"
+          className="bg-[#e88fb0] hover:bg-[#d9779c] text-white text-base h-11"
         >
           {loading ? "Planting your tree…" : "Plant the tree 🌲"}
         </Button>

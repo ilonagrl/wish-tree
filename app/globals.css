@@ -95,7 +95,10 @@
 
 .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
 .snow span {
-  position: absolute; top: -10px; border-radius: 9999px; background: #fff;
+  position: absolute; top: -10px; border-radius: 9999px; background: #c3b1e1;
   animation: fall linear infinite;
 }
 @keyframes fall { to { transform: translate3d(30px, 110vh, 0); } }
+
+.snow span:nth-child(3n) { background: #f4a6c1; }
+.snow span:nth-child(3n+1) { background: #9cc5ec; }

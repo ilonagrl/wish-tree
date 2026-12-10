@@ -30,7 +30,7 @@ export function Countdown({ target, className = "" }: { target: string; classNam
   return (
     <div className={`flex gap-2 justify-center font-mono ${className}`}>
       {parts.map(([v, u]) => (
-        <div key={u} className="rounded-lg bg-black/30 border border-[#d4af37]/30 px-3 py-2 min-w-14 text-center">
+        <div key={u} className="rounded-lg bg-white/80 border border-[#c3b1e1]/30 px-3 py-2 min-w-14 text-center">
           <div className="text-2xl font-bold tabular-nums">{String(v).padStart(2, "0")}</div>
           <div className="text-[10px] uppercase opacity-60">{u}</div>
         </div>

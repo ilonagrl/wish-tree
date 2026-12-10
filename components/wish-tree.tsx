@@ -17,11 +17,11 @@ export function WishTree({
   onSelect?: (o: Ornament) => void;
 }) {
   return (
-    <svg viewBox="0 0 400 520" className="w-full max-w-[520px] h-auto drop-shadow-2xl select-none">
+    <svg viewBox="0 0 400 520" className="w-full max-w-[520px] h-auto drop-shadow-xl select-none">
       <defs>
         <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#2f8f4e" />
-          <stop offset="1" stopColor="#14532d" />
+          <stop offset="0" stopColor="#a8e6cf" />
+          <stop offset="1" stopColor="#6cc4a0" />
         </linearGradient>
         <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="3" result="b" />
@@ -33,18 +33,18 @@ export function WishTree({
       </defs>
 
       {/* trunk */}
-      <rect x={182} y={455} width={36} height={50} rx={4} fill="#6b3f1d" />
+      <rect x={182} y={455} width={36} height={50} rx={4} fill="#d8b48f" />
       {/* three tiers */}
       <polygon points="200,30 290,190 110,190" fill="url(#leaf)" />
       <polygon points="200,110 330,330 70,330" fill="url(#leaf)" />
       <polygon points="200,220 375,465 25,465" fill="url(#leaf)" />
       {/* garland */}
       <path d="M135,170 Q200,200 270,165 M100,300 Q200,345 305,295 M60,430 Q200,480 345,425"
-        stroke="#d4af37" strokeWidth={2} fill="none" strokeDasharray="2 5" opacity={0.7} />
+        stroke="#f4a6c1" strokeWidth={2.5} fill="none" strokeDasharray="2 5" opacity={0.7} />
       {/* top star */}
       <polygon
         points="200,4 207,22 226,22 211,33 217,51 200,40 183,51 189,33 174,22 193,22"
-        fill="#f9d71c"
+        fill="#ffd166"
         className="star-twinkle"
         filter="url(#glow)"
       />

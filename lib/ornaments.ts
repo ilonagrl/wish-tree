@@ -10,7 +10,7 @@ export const STYLE_LABELS: Record<OrnamentStyle, string> = {
   snowflake: "Snowflake",
 };
 
-export const COLORS = ["#c0392b", "#d4af37", "#2e86de", "#8e44ad", "#e67e22", "#ecf0f1", "#16a085", "#e84393"];
+export const COLORS = ["#f4a6c1", "#e88fb0", "#c3b1e1", "#9cc5ec", "#8fd9b6", "#ffc8a2", "#ffe08a", "#ffffff"];
 
 export type Ornament = {
   id: string;
