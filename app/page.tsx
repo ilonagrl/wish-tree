@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { LogoutButton } from "@/components/logout-button";
 import { DemoTree } from "@/components/demo-tree";
 import { Snow } from "@/components/snow";
+import { GlowBlobs } from "@/components/glow-blobs";
 
 type MyTree = { id: string; recipient_name: string; unlock_at: string; ornaments: { count: number }[] };
 
@@ -23,9 +24,10 @@ export default async function Home() {
 
   return (
     <main className="relative min-h-screen bg-gradient-to-b from-[#fffaf0] via-[#fdf6ea] to-[#f8efe3] text-[#3d3a4b] overflow-x-hidden">
+      <GlowBlobs />
       <Snow />
       <div className="relative z-10">
-        <nav className="mx-auto max-w-6xl flex items-center justify-between px-5 py-4">
+        <nav className="sticky top-3 z-20 mx-auto max-w-6xl mt-3 flex items-center justify-between px-5 py-3 rounded-full glass-soft">
           <Link href="/" className="font-bold text-lg">🎄 Hang a Wish</Link>
           {user ? (
             <div className="flex items-center gap-3 text-sm">
@@ -34,15 +36,15 @@ export default async function Home() {
             </div>
           ) : (
             <div className="flex items-center gap-2 text-sm">
-              <Link href="/auth/login" className="px-3 py-2 rounded-lg hover:bg-white/70">Log in</Link>
-              <Link href="/auth/sign-up" className="px-3 py-2 rounded-lg bg-[#3d3a4b] text-white">Sign up</Link>
+              <Link href="/auth/login" className="px-4 py-2 rounded-full hover:bg-white/60">Log in</Link>
+              <Link href="/auth/sign-up" className="px-4 py-2 rounded-full bg-[#3d3a4b] text-white shadow-md">Sign up</Link>
             </div>
           )}
         </nav>
 
         <section className="mx-auto max-w-6xl px-5 pt-6 pb-12 grid gap-10 md:grid-cols-2 items-center">
           <div className="flex flex-col gap-6 text-center md:text-left">
-            <h1 className="text-4xl md:text-6xl font-bold leading-tight">
+            <h1 className="text-5xl md:text-7xl font-display font-semibold leading-[1.05]">
               A Christmas tree <span className="text-[#c94c4c]">from all of us</span>
             </h1>
             <p className="text-lg opacity-80">
@@ -50,7 +52,7 @@ export default async function Home() {
               ornament with a wish. They unwrap them all at the moment you choose.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-              <Link href="/new" className="rounded-xl bg-[#e07a8a] hover:bg-[#c94c4c] text-white px-6 py-4 text-lg font-semibold shadow-lg shadow-[#e07a8a]/30">
+              <Link href="/new" className="btn-primary px-7 py-4 text-lg font-semibold">
                 Start a tree →
               </Link>
             </div>
@@ -60,7 +62,7 @@ export default async function Home() {
                 ["🔗", "Share the link", "everyone hangs a wish. No sign-up needed."],
                 ["🎁", "Unwrap together", "wishes stay hidden until the big moment."],
               ].map(([icon, title, text]) => (
-                <li key={title} className="flex items-start gap-3 rounded-xl bg-white/70 border border-[#c3b1e1]/30 p-3">
+                <li key={title} className="flex items-start gap-3 rounded-2xl glass-soft p-3">
                   <span className="text-2xl">{icon}</span>
                   <span><b>{title}</b>: {text}</span>
                 </li>
@@ -74,7 +76,7 @@ export default async function Home() {
 
         {user && (
           <section className="mx-auto max-w-6xl px-5 pb-16">
-            <h2 className="text-2xl font-bold mb-4">Your trees</h2>
+            <h2 className="text-3xl font-display font-semibold mb-4">Your trees</h2>
             {trees.length === 0 ? (
               <p className="opacity-70">
                 No trees yet. <Link href="/new" className="underline text-[#c94c4c]">Plant your first one</Link>.
@@ -85,7 +87,7 @@ export default async function Home() {
                   const count = t.ornaments?.[0]?.count ?? 0;
                   return (
                     <Link key={t.id} href={`/t/${t.id}`}
-                      className="rounded-2xl bg-white/85 border border-[#c3b1e1]/40 p-5 hover:shadow-lg hover:shadow-[#c3b1e1]/30 transition">
+                      className="rounded-3xl glass p-5 lift">
                       <div className="text-3xl">🎄</div>
                       <div className="mt-2 font-bold text-lg">{t.recipient_name}&apos;s tree</div>
                       <div className="text-sm opacity-70">

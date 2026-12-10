@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Fraunces } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 
@@ -12,6 +12,12 @@ export const metadata: Metadata = {
   title: "Hang a Wish 🎄 Decorate a tree together for someone you love",
   description: "Friends and family each hang a wish on one Christmas tree. Your loved one unwraps them all at the moment you choose.",
 };
+
+const fraunces = Fraunces({
+  variable: "--font-display",
+  display: "swap",
+  subsets: ["latin"],
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.className} antialiased`}>
+      <body className={`${geistSans.className} ${fraunces.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

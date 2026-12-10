@@ -8,6 +8,7 @@ import { WishTree } from "@/components/wish-tree";
 import { OrnamentShape } from "@/components/ornament-shape";
 import { Countdown, useNow } from "@/components/countdown";
 import { Snow } from "@/components/snow";
+import { GlowBlobs } from "@/components/glow-blobs";
 import type { Ornament, Tree } from "@/lib/ornaments";
 
 export default function GiftPage() {
@@ -74,10 +75,11 @@ export default function GiftPage() {
 
   return (
     <main className="relative min-h-screen bg-gradient-to-b from-[#fffaf0] via-[#fdf6ea] to-[#f8efe3] text-[#3d3a4b] overflow-x-hidden">
+      <GlowBlobs />
       <Snow />
       <div className="relative z-10 mx-auto max-w-3xl px-4 py-8 flex flex-col items-center text-center">
         <Link href="/" className="text-sm opacity-60 hover:opacity-100">🎄 Hang a Wish</Link>
-        <h1 className="mt-2 text-4xl md:text-5xl font-bold">
+        <h1 className="mt-2 text-4xl md:text-6xl font-display font-semibold">
           {tree.recipient_name}, this tree is for you
         </h1>
         <p className="mt-3 text-lg">
@@ -101,15 +103,15 @@ export default function GiftPage() {
         </div>
 
         {unlocked && opened.size > 0 && (
-          <Link href="/new" className="mt-4 rounded-xl bg-[#e07a8a] hover:bg-[#c94c4c] text-white px-6 py-3 font-semibold shadow-lg">
+          <Link href="/new" className="mt-4 btn-primary px-6 py-3 font-semibold">
             Make a tree for someone you love →
           </Link>
         )}
       </div>
 
       {selected && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center bg-[#3d3a4b]/40 p-4" onClick={() => setSelected(null)}>
-          <div className="wish-pop w-full max-w-sm rounded-3xl bg-[#fffaf0] border border-[#e07a8a]/30 p-6 text-center shadow-2xl"
+        <div className="fixed inset-0 z-20 flex items-center justify-center bg-[#3d3a4b]/30 backdrop-blur-sm p-4" onClick={() => setSelected(null)}>
+          <div className="wish-pop w-full max-w-sm rounded-3xl glass p-6 text-center shadow-2xl"
             onClick={(e) => e.stopPropagation()}>
             <svg viewBox="-20 -2 40 52" className="mx-auto h-24">
               <OrnamentShape style={selected.style} color={selected.color} weight={1} />

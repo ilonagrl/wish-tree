@@ -105,3 +105,33 @@
 
 .wish-pop { animation: wishpop .45s cubic-bezier(.3,1.5,.5,1) both; }
 @keyframes wishpop { from { transform: scale(.6) rotate(-6deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+
+/* ---- subtle modern polish ---- */
+.glass {
+  background: rgba(255, 255, 255, 0.58);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 1px 2px rgba(80, 50, 50, 0.04), 0 14px 36px -10px rgba(140, 80, 90, 0.18);
+}
+.glass-soft {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 20px -10px rgba(140, 80, 90, 0.15);
+}
+.btn-primary {
+  background: linear-gradient(180deg, #ea8a98 0%, #e07a8a 100%);
+  color: #fff;
+  border-radius: 9999px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 8px 20px -6px rgba(224, 122, 138, 0.6);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.btn-primary:hover { transform: translateY(-1px); filter: brightness(1.03); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 12px 26px -6px rgba(224, 122, 138, 0.7); }
+.btn-primary:active { transform: translateY(0); }
+.lift { transition: transform .2s ease, box-shadow .2s ease; }
+.lift:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -14px rgba(140, 80, 90, 0.28); }
+.glow-blobs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.glow-blobs i { position: absolute; border-radius: 9999px; filter: blur(80px); opacity: .55; }
+.font-display { font-family: var(--font-display), Georgia, serif; letter-spacing: -0.02em; }

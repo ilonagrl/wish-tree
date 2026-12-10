@@ -38,6 +38,8 @@ export function WishTree({
         </filter>
       </defs>
 
+      {/* soft ground shadow */}
+      <ellipse cx={200} cy={508} rx={120} ry={10} fill="#5b3d2a" opacity={0.12} />
       {/* trunk */}
       <path d="M186,440 L214,440 L218,505 L182,505 Z" fill="#6b4a2f" />
       <path d="M200,440 L214,440 L218,505 L200,505 Z" fill="#000" opacity={0.15} />

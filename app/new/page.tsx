@@ -45,14 +45,14 @@ export default function NewTreePage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-[#fffaf5] text-[#3d3a4b]">
+    <main className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-b from-[#fffaf0] via-[#fdf6ea] to-[#f8efe3] text-[#3d3a4b]">
       <form
         onSubmit={onSubmit}
-        className="w-full max-w-md flex flex-col gap-6 rounded-2xl border border-[#c3b1e1]/30 bg-white/85 p-8 shadow-xl shadow-[#c3b1e1]/30"
+        className="w-full max-w-md flex flex-col gap-6 rounded-3xl glass p-8"
       >
         <div className="text-center">
           <div className="text-5xl mb-2">🎄</div>
-          <h1 className="text-3xl font-bold">Start a Wish Tree</h1>
+          <h1 className="text-4xl font-display font-semibold">Start a Wish Tree</h1>
           <p className="mt-2 text-sm text-[#3d3a4b]/70">
             Friends and family hang wishes for someone you love. They open
             them all at the moment you choose.
@@ -68,7 +68,7 @@ export default function NewTreePage() {
             placeholder="Mom, Ana, Grandpa Joe…"
             value={recipient}
             onChange={(e) => setRecipient(e.target.value)}
-            className="bg-[#fffaf5] border-[#c3b1e1]/40 text-[#3d3a4b]"
+            className="bg-white/70 border-white h-11 rounded-xl text-[#3d3a4b]"
           />
         </div>
 
@@ -80,7 +80,7 @@ export default function NewTreePage() {
             required
             value={unlockAt}
             onChange={(e) => setUnlockAt(e.target.value)}
-            className="bg-[#fffaf5] border-[#c3b1e1]/40 text-[#3d3a4b] [color-scheme:light]"
+            className="bg-white/70 border-white h-11 rounded-xl text-[#3d3a4b] [color-scheme:light]"
           />
           <p className="text-xs text-[#3d3a4b]/60">
             Wishes stay wrapped until then — even for you.
@@ -92,7 +92,7 @@ export default function NewTreePage() {
         <Button
           type="submit"
           disabled={loading}
-          className="bg-[#e07a8a] hover:bg-[#c94c4c] text-white text-base h-11"
+          className="btn-primary hover:bg-transparent text-base h-12"
         >
           {loading ? "Planting your tree…" : "Plant the tree 🌲"}
         </Button>
