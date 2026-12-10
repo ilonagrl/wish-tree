@@ -45,7 +45,7 @@ export default async function Home() {
         <section className="mx-auto max-w-6xl px-5 pt-6 pb-12 grid gap-10 md:grid-cols-2 items-center">
           <div className="flex flex-col gap-6 text-center md:text-left">
             <h1 className="text-5xl md:text-7xl font-display font-semibold leading-[1.05]">
-              A Christmas tree <span className="text-[#c94c4c]">from all of us</span>
+              A Christmas tree <span className="text-[#5b4efe]">from all of us</span>
             </h1>
             <p className="text-lg opacity-80">
               Start a tree for someone you love. Friends and family each hang an
