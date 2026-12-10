@@ -6,6 +6,9 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import Link from "next/link";
+import { GlowBlobs } from "@/components/glow-blobs";
+import { Snow } from "@/components/snow";
 
 // default unlock: Dec 24, 18:00 local time (this year, or next if passed)
 function defaultUnlock() {
@@ -45,7 +48,14 @@ export default function NewTreePage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-b from-[#fffaf0] via-[#fdf6ea] to-[#f8efe3] text-[#3d3a4b]">
+    <main className="relative min-h-screen bg-gradient-to-b from-[#fffaf0] via-[#fdf6ea] to-[#f8efe3] text-[#3d3a4b] overflow-x-hidden">
+      <GlowBlobs />
+      <Snow />
+      <nav className="sticky top-3 z-20 mx-auto max-w-6xl mt-3 flex items-center justify-between px-5 py-3 rounded-full glass-soft">
+        <Link href="/" className="font-bold text-lg">🎄 Hang a Wish</Link>
+        <Link href="/" className="px-4 py-2 rounded-full hover:bg-white/60 text-sm">← Your trees</Link>
+      </nav>
+      <div className="relative z-10 flex items-center justify-center p-6 min-h-[calc(100vh-5rem)]">
       <form
         onSubmit={onSubmit}
         className="w-full max-w-md flex flex-col gap-6 rounded-3xl glass p-8"
@@ -97,6 +107,7 @@ export default function NewTreePage() {
           {loading ? "Planting your tree…" : "Plant the tree 🌲"}
         </Button>
       </form>
+      </div>
     </main>
   );
 }

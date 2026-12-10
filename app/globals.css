@@ -135,3 +135,6 @@
 .glow-blobs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
 .glow-blobs i { position: absolute; border-radius: 9999px; filter: blur(80px); opacity: .55; }
 .font-display { font-family: var(--font-display), Georgia, serif; letter-spacing: -0.02em; }
+.auth-scope input:not([type="checkbox"]) { background: rgba(255,255,255,.7); border-color: #fff; border-radius: .75rem; height: 2.75rem; }
+.auth-scope input:focus-visible { box-shadow: 0 0 0 3px rgba(224,122,138,.3); outline: none; }
+.auth-scope a.underline { color: #c94c4c; }
