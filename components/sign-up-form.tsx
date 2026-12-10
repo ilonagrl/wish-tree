@@ -61,7 +61,7 @@ export function SignUpForm({
       <Card className="glass rounded-3xl">
         <CardHeader>
           <CardTitle className="text-3xl font-display font-semibold">Sign up</CardTitle>
-          <CardDescription>Create a new account</CardDescription>
+          <CardDescription>Start trees for people you love.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSignUp}>

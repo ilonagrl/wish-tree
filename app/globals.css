@@ -122,13 +122,13 @@
   box-shadow: 0 6px 20px -10px rgba(140, 80, 90, 0.15);
 }
 .btn-primary {
-  background: #f0b4ff;
-  color: #2a1f33;
+  background: #477657;
+  color: #ffffff;
   border-radius: 9999px;
-  box-shadow: 0 1px 0 rgba(255,255,255,.45) inset, 0 8px 20px -6px rgba(200, 120, 230, 0.55);
+  box-shadow: 0 1px 0 rgba(255,255,255,.45) inset, 0 8px 20px -6px rgba(71, 118, 87, 0.45);
   transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
 }
-.btn-primary:hover { background: #f0b4ff; transform: translateY(-1px); filter: brightness(1.03); box-shadow: 0 1px 0 rgba(255,255,255,.45) inset, 0 12px 26px -6px rgba(200, 120, 230, 0.65); }
+.btn-primary:hover { background: #477657; transform: translateY(-1px); filter: brightness(1.03); box-shadow: 0 1px 0 rgba(255,255,255,.45) inset, 0 12px 26px -6px rgba(71, 118, 87, 0.55); }
 .btn-primary:active { transform: translateY(0); }
 .lift { transition: transform .2s ease, box-shadow .2s ease; }
 .lift:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -14px rgba(140, 80, 90, 0.28); }

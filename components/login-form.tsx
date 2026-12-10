@@ -53,7 +53,7 @@ export function LoginForm({
         <CardHeader>
           <CardTitle className="text-3xl font-display font-semibold">Log in</CardTitle>
           <CardDescription>
-            Enter your email below to login to your account
+            Welcome back.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -90,7 +90,7 @@ export function LoginForm({
               </div>
               {error && <p className="text-sm text-red-500">{error}</p>}
               <Button type="submit" className="w-full btn-primary h-11" disabled={isLoading}>
-                {isLoading ? "Logging in..." : "Login"}
+                {isLoading ? "Logging in…" : "Log in"}
               </Button>
             </div>
             <div className="mt-4 text-center text-sm">

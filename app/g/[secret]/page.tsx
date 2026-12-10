@@ -84,16 +84,16 @@ export default function GiftPage() {
         </h1>
         <p className="mt-3 text-lg">
           <span className="text-[#c94c4c] font-bold text-2xl">{ornaments.length}</span>{" "}
-          {ornaments.length === 1 ? "person" : "people"} hung a wish for you 💗
+          {ornaments.length === 1 ? "wish" : "wishes"} for you 💗
         </p>
 
         {unlocked ? (
           <p className="mt-2 opacity-80">
-            Tap an ornament to open it · {opened.size}/{ornaments.length} opened
+            Tap to open · {opened.size}/{ornaments.length}
           </p>
         ) : (
           <>
-            <p className="mt-2 opacity-80">Your wishes unwrap in</p>
+            <p className="mt-2 opacity-80">Opens in</p>
             <Countdown target={tree.unlock_at} className="mt-2" />
           </>
         )}
@@ -104,7 +104,7 @@ export default function GiftPage() {
 
         {unlocked && opened.size > 0 && (
           <Link href="/new" className="mt-4 btn-primary px-6 py-3 font-semibold">
-            Make a tree for someone you love →
+            Make your own tree →
           </Link>
         )}
       </div>

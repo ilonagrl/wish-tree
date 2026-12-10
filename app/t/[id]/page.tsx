@@ -128,8 +128,8 @@ export default function TreePage() {
           </h1>
           <p className="mt-2 opacity-80">
             <span className="text-[#c94c4c] font-bold text-xl">{ornaments.length}</span>{" "}
-            {ornaments.length === 1 ? "wish" : "wishes"} hanging ·{" "}
-            {unlocked ? "unwrapped! 🎁" : "opens in"}
+            {ornaments.length === 1 ? "wish" : "wishes"} ·{" "}
+            {unlocked ? "opened 🎁" : "opens in"}
           </p>
           {!unlocked && <Countdown target={tree.unlock_at} className="mt-3" />}
           <div className="mt-4 w-full flex justify-center">
@@ -137,7 +137,7 @@ export default function TreePage() {
           </div>
           {selected && (
             <div className="mt-2 rounded-2xl glass px-4 py-3 text-sm">
-              🎁 From <b>{selected.author_name}</b> — wrapped until{" "}
+              🎁 From <b>{selected.author_name}</b> · hidden until{" "}
               {new Date(tree.unlock_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}
             </div>
           )}
@@ -148,49 +148,48 @@ export default function TreePage() {
           {isOwner && (
             <div className="rounded-3xl glass p-5 flex flex-col gap-3">
               <h2 className="font-bold text-lg">Your tree ✨</h2>
-              <p className="text-sm opacity-80">1. Share this with family & friends so they can hang wishes:</p>
+              <p className="text-sm opacity-80">Invite friends to hang wishes:</p>
               <div className="flex gap-2">
                 <button onClick={() => copy(helperLink, "helper")} className="flex-1 btn-primary px-3 py-2 text-sm font-semibold">
-                  {copied === "helper" ? "Copied! ✓" : "Copy helper link"}
+                  {copied === "helper" ? "Copied ✓" : "Copy invite link"}
                 </button>
                 <a href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noreferrer"
                   className="rounded-full bg-[#25d366] text-black px-4 py-2 text-sm font-semibold shadow-md">WhatsApp</a>
               </div>
-              <p className="text-sm opacity-80">2. Send this one only to {tree.recipient_name}:</p>
+              <p className="text-sm opacity-80">Only for {tree.recipient_name}:</p>
               <button onClick={() => copy(giftLink, "gift")} className="rounded-full border border-[#e07a8a]/50 bg-white/60 text-[#c94c4c] px-3 py-2 text-sm font-semibold hover:bg-[#c3b1e1]/20">
-                {copied === "gift" ? "Copied! ✓" : `🎁 Copy gift link for ${tree.recipient_name}`}
+                {copied === "gift" ? "Copied ✓" : "🎁 Copy gift link"}
               </button>
               {!unlocked && (
                 <button onClick={unlockNow} className="text-xs opacity-60 hover:opacity-100 underline self-start">
-                  Unwrap now (demo)
+                  Open now (demo)
                 </button>
               )}
               {unlocked && (
-                <Link href={`/g/${tree.gift_secret}`} className="text-sm underline text-[#c94c4c]">Open the gift view →</Link>
+                <Link href={`/g/${tree.gift_secret}`} className="text-sm underline text-[#c94c4c]">See the gift →</Link>
               )}
             </div>
           )}
 
           {unlocked ? (
             <div className="rounded-3xl glass p-5 text-center">
-              <p className="text-lg font-bold">This tree has been unwrapped 🎁</p>
+              <p className="text-lg font-bold">This tree is open 🎁</p>
               <Link href="/new" className="mt-3 inline-block btn-primary px-5 py-2.5 font-semibold">
-                Make a tree for someone you love →
+                Make your own tree →
               </Link>
             </div>
           ) : hung ? (
             <div className="rounded-3xl glass p-5 text-center flex flex-col gap-3">
               <div className="text-4xl">🎉</div>
-              <p className="text-lg font-bold">Your wish is on {tree.recipient_name}&apos;s tree!</p>
-              <p className="text-sm opacity-80">It stays wrapped until the big moment.</p>
+              <p className="text-lg font-bold">Your wish is on the tree!</p>
               <Link href="/new" className="btn-primary px-4 py-3 font-semibold">
-                Make a tree for someone you love →
+                Make your own tree →
               </Link>
               <button onClick={() => setHung(false)} className="text-sm underline opacity-70">Hang another wish</button>
             </div>
           ) : (
             <form onSubmit={hang} className="rounded-3xl glass p-5 flex flex-col gap-4">
-              <h2 className="font-bold text-lg">Hang a wish for {tree.recipient_name} 🎄</h2>
+              <h2 className="font-bold text-lg">Hang a wish 🎄</h2>
 
               <div className="grid grid-cols-6 gap-1">
                 {STYLES.map((s) => (
@@ -211,10 +210,10 @@ export default function TreePage() {
               </div>
 
               <textarea required maxLength={280} rows={4} value={message} onChange={(e) => setMessage(e.target.value)}
-                placeholder={`What do you wish for ${tree.recipient_name}?`}
+                placeholder={`Your wish for ${tree.recipient_name}…`}
                 className="rounded-2xl bg-white/70 border border-white p-3 focus:outline-none focus:ring-2 focus:ring-[#e07a8a]/40 text-sm placeholder:text-[#3d3a4b]/40" />
               <div className="flex justify-between text-xs opacity-60 -mt-3">
-                <span>Longer wish = heavier ornament 😉</span>
+                <span>Longer wish, heavier ornament</span>
                 <span>{message.length}/280</span>
               </div>
               <input required maxLength={40} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name"
@@ -222,10 +221,10 @@ export default function TreePage() {
 
               {error && <p className="text-sm text-red-500">{error}</p>}
               <button disabled={busy} className="btn-primary px-4 py-3 font-semibold disabled:opacity-60">
-                {busy ? "Hanging…" : "Hang it on the tree ✨"}
+                {busy ? "Hanging…" : "Hang it ✨"}
               </button>
               <p className="text-xs opacity-60 text-center">
-                Nobody can read it until the tree is unwrapped 🎁
+                Hidden until opening day 🎁
               </p>
             </form>
           )}

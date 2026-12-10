@@ -62,15 +62,14 @@ export default function NewTreePage() {
       >
         <div className="text-center">
           <div className="text-5xl mb-2">🎄</div>
-          <h1 className="text-4xl font-display font-semibold">Start a Wish Tree</h1>
+          <h1 className="text-4xl font-display font-semibold">Start a tree</h1>
           <p className="mt-2 text-sm text-[#3d3a4b]/70">
-            Friends and family hang wishes for someone you love. They open
-            them all at the moment you choose.
+            Who is it for, and when do they open it?
           </p>
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor="recipient">Who is this tree for?</Label>
+          <Label htmlFor="recipient">For</Label>
           <Input
             id="recipient"
             required
@@ -83,7 +82,7 @@ export default function NewTreePage() {
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor="unlock">When can they open it?</Label>
+          <Label htmlFor="unlock">Opens on</Label>
           <Input
             id="unlock"
             type="datetime-local"
@@ -93,7 +92,7 @@ export default function NewTreePage() {
             className="bg-white/70 border-white h-11 rounded-xl text-[#3d3a4b] [color-scheme:light]"
           />
           <p className="text-xs text-[#3d3a4b]/60">
-            Wishes stay wrapped until then — even for you.
+            Wishes stay hidden until then.
           </p>
         </div>
 
@@ -104,7 +103,7 @@ export default function NewTreePage() {
           disabled={loading}
           className="btn-primary hover:bg-transparent text-base h-12"
         >
-          {loading ? "Planting your tree…" : "Plant the tree 🌲"}
+          {loading ? "Planting…" : "Plant the tree 🌲"}
         </Button>
       </form>
       </div>
