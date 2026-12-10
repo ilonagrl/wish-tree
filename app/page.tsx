@@ -22,7 +22,7 @@ export default async function Home() {
   }
 
   return (
-    <main className="relative min-h-screen bg-gradient-to-b from-[#fff1f6] via-[#fbf7f2] to-[#eaf4ff] text-[#3d3a4b] overflow-x-hidden">
+    <main className="relative min-h-screen bg-gradient-to-b from-[#fffaf0] via-[#fdf6ea] to-[#f8efe3] text-[#3d3a4b] overflow-x-hidden">
       <Snow />
       <div className="relative z-10">
         <nav className="mx-auto max-w-6xl flex items-center justify-between px-5 py-4">
@@ -43,14 +43,14 @@ export default async function Home() {
         <section className="mx-auto max-w-6xl px-5 pt-6 pb-12 grid gap-10 md:grid-cols-2 items-center">
           <div className="flex flex-col gap-6 text-center md:text-left">
             <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-              A Christmas tree <span className="text-[#e88fb0]">from all of us</span>
+              A Christmas tree <span className="text-[#c94c4c]">from all of us</span>
             </h1>
             <p className="text-lg opacity-80">
               Start a tree for someone you love. Friends and family each hang an
               ornament with a wish. They unwrap them all at the moment you choose.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-              <Link href="/new" className="rounded-xl bg-[#e88fb0] hover:bg-[#d9779c] text-white px-6 py-4 text-lg font-semibold shadow-lg shadow-[#e88fb0]/30">
+              <Link href="/new" className="rounded-xl bg-[#e07a8a] hover:bg-[#c94c4c] text-white px-6 py-4 text-lg font-semibold shadow-lg shadow-[#e07a8a]/30">
                 Start a tree →
               </Link>
             </div>
@@ -77,7 +77,7 @@ export default async function Home() {
             <h2 className="text-2xl font-bold mb-4">Your trees</h2>
             {trees.length === 0 ? (
               <p className="opacity-70">
-                No trees yet. <Link href="/new" className="underline text-[#d9779c]">Plant your first one</Link>.
+                No trees yet. <Link href="/new" className="underline text-[#c94c4c]">Plant your first one</Link>.
               </p>
             ) : (
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

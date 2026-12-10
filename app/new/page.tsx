@@ -92,7 +92,7 @@ export default function NewTreePage() {
         <Button
           type="submit"
           disabled={loading}
-          className="bg-[#e88fb0] hover:bg-[#d9779c] text-white text-base h-11"
+          className="bg-[#e07a8a] hover:bg-[#c94c4c] text-white text-base h-11"
         >
           {loading ? "Planting your tree…" : "Plant the tree 🌲"}
         </Button>

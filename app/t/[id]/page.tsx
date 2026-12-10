@@ -115,7 +115,7 @@ export default function TreePage() {
   const shareText = `Help me decorate ${tree.recipient_name}'s Christmas tree 🎄 Hang a wish: ${helperLink}`;
 
   return (
-    <main className="relative min-h-screen bg-gradient-to-b from-[#fff1f6] via-[#fbf7f2] to-[#eaf4ff] text-[#3d3a4b] overflow-x-hidden">
+    <main className="relative min-h-screen bg-gradient-to-b from-[#fffaf0] via-[#fdf6ea] to-[#f8efe3] text-[#3d3a4b] overflow-x-hidden">
       <Snow />
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 grid gap-8 lg:grid-cols-[1fr_380px] items-start">
         {/* tree */}
@@ -125,7 +125,7 @@ export default function TreePage() {
             {tree.recipient_name}&apos;s Wish Tree
           </h1>
           <p className="mt-2 opacity-80">
-            <span className="text-[#d9779c] font-bold text-xl">{ornaments.length}</span>{" "}
+            <span className="text-[#c94c4c] font-bold text-xl">{ornaments.length}</span>{" "}
             {ornaments.length === 1 ? "wish" : "wishes"} hanging ·{" "}
             {unlocked ? "unwrapped! 🎁" : "opens in"}
           </p>
@@ -148,14 +148,14 @@ export default function TreePage() {
               <h2 className="font-bold text-lg">Your tree ✨</h2>
               <p className="text-sm opacity-80">1. Share this with family & friends so they can hang wishes:</p>
               <div className="flex gap-2">
-                <button onClick={() => copy(helperLink, "helper")} className="flex-1 rounded-lg bg-[#e88fb0] hover:bg-[#d9779c] px-3 py-2 text-sm font-semibold">
+                <button onClick={() => copy(helperLink, "helper")} className="flex-1 rounded-lg bg-[#e07a8a] hover:bg-[#c94c4c] px-3 py-2 text-sm font-semibold">
                   {copied === "helper" ? "Copied! ✓" : "Copy helper link"}
                 </button>
                 <a href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noreferrer"
                   className="rounded-lg bg-[#25d366] text-black px-3 py-2 text-sm font-semibold">WhatsApp</a>
               </div>
               <p className="text-sm opacity-80">2. Send this one only to {tree.recipient_name}:</p>
-              <button onClick={() => copy(giftLink, "gift")} className="rounded-lg border border-[#c3b1e1] text-[#d9779c] px-3 py-2 text-sm font-semibold hover:bg-[#c3b1e1]/20">
+              <button onClick={() => copy(giftLink, "gift")} className="rounded-lg border border-[#c3b1e1] text-[#c94c4c] px-3 py-2 text-sm font-semibold hover:bg-[#c3b1e1]/20">
                 {copied === "gift" ? "Copied! ✓" : `🎁 Copy gift link for ${tree.recipient_name}`}
               </button>
               {!unlocked && (
@@ -164,7 +164,7 @@ export default function TreePage() {
                 </button>
               )}
               {unlocked && (
-                <Link href={`/g/${tree.gift_secret}`} className="text-sm underline text-[#d9779c]">Open the gift view →</Link>
+                <Link href={`/g/${tree.gift_secret}`} className="text-sm underline text-[#c94c4c]">Open the gift view →</Link>
               )}
             </div>
           )}
@@ -172,7 +172,7 @@ export default function TreePage() {
           {unlocked ? (
             <div className="rounded-2xl border border-[#c3b1e1]/30 bg-white/85 p-5 text-center">
               <p className="text-lg font-bold">This tree has been unwrapped 🎁</p>
-              <Link href="/new" className="mt-3 inline-block rounded-lg bg-[#e88fb0] px-4 py-2 font-semibold">
+              <Link href="/new" className="mt-3 inline-block rounded-lg bg-[#e07a8a] px-4 py-2 font-semibold">
                 Make a tree for someone you love →
               </Link>
             </div>
@@ -181,7 +181,7 @@ export default function TreePage() {
               <div className="text-4xl">🎉</div>
               <p className="text-lg font-bold">Your wish is on {tree.recipient_name}&apos;s tree!</p>
               <p className="text-sm opacity-80">It stays wrapped until the big moment.</p>
-              <Link href="/new" className="rounded-lg bg-[#e88fb0] hover:bg-[#d9779c] px-4 py-3 font-semibold">
+              <Link href="/new" className="rounded-lg bg-[#e07a8a] hover:bg-[#c94c4c] px-4 py-3 font-semibold">
                 Make a tree for someone you love →
               </Link>
               <button onClick={() => setHung(false)} className="text-sm underline opacity-70">Hang another wish</button>
@@ -219,7 +219,7 @@ export default function TreePage() {
                 className="rounded-lg bg-[#fffaf5] border border-[#c3b1e1]/40 p-3 text-sm placeholder:text-[#3d3a4b]/40" />
 
               {error && <p className="text-sm text-red-500">{error}</p>}
-              <button disabled={busy} className="rounded-lg bg-[#e88fb0] hover:bg-[#d9779c] px-4 py-3 font-semibold disabled:opacity-60">
+              <button disabled={busy} className="rounded-lg bg-[#e07a8a] hover:bg-[#c94c4c] px-4 py-3 font-semibold disabled:opacity-60">
                 {busy ? "Hanging…" : "Hang it on the tree ✨"}
               </button>
               <p className="text-xs opacity-60 text-center">

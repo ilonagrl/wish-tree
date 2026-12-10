@@ -3,6 +3,12 @@
 import { OrnamentShape } from "@/components/ornament-shape";
 import { SLOTS, type Ornament } from "@/lib/ornaments";
 
+const TIERS = [6, 5, 4, 3, 2, 1, 0].map((k) => ({
+  top: 22 + k * 58,
+  bottom: 22 + k * 58 + 95,
+  w: 52 + k * 21,
+}));
+
 export function WishTree({
   ornaments,
   dropped = new Set<string>(),
@@ -33,18 +39,25 @@ export function WishTree({
       </defs>
 
       {/* trunk */}
-      <rect x={182} y={455} width={36} height={50} rx={4} fill="#d8b48f" />
-      {/* three tiers */}
-      <polygon points="200,30 290,190 110,190" fill="url(#leaf)" />
-      <polygon points="200,110 330,330 70,330" fill="url(#leaf)" />
-      <polygon points="200,220 375,465 25,465" fill="url(#leaf)" />
-      {/* garland */}
-      <path d="M135,170 Q200,200 270,165 M100,300 Q200,345 305,295 M60,430 Q200,480 345,425"
-        stroke="#f4a6c1" strokeWidth={2.5} fill="none" strokeDasharray="2 5" opacity={0.7} />
+      <path d="M186,440 L214,440 L218,505 L182,505 Z" fill="#6b4a2f" />
+      <path d="M200,440 L214,440 L218,505 L200,505 Z" fill="#000" opacity={0.15} />
+      {/* faceted layered tiers (bottom first so upper tiers overlap) */}
+      {TIERS.map(({ top, bottom, w }, i) => {
+        const L = `200,${top} 200,${bottom + 8} ${200 - w * 0.45},${bottom - 10} ${200 - w},${bottom}`;
+        const R = `200,${top} 200,${bottom + 8} ${200 + w * 0.45},${bottom - 10} ${200 + w},${bottom}`;
+        return (
+          <g key={i}>
+            <polygon points={L} fill="#2f5a40" transform="translate(0,9)" />
+            <polygon points={R} fill="#24482f" transform="translate(0,9)" />
+            <polygon points={L} fill="#5b9470" />
+            <polygon points={R} fill="#3f7556" />
+          </g>
+        );
+      })}
       {/* top star */}
       <polygon
-        points="200,4 207,22 226,22 211,33 217,51 200,40 183,51 189,33 174,22 193,22"
-        fill="#ffd166"
+        points="200,0 207,17 225,18 211,29 216,47 200,37 184,47 189,29 175,18 193,17"
+        fill="#e9b949"
         className="star-twinkle"
         filter="url(#glow)"
       />
@@ -65,8 +78,8 @@ export function WishTree({
                   className={onSelect ? "cursor-pointer" : ""}
                   filter={glowing ? "url(#glow)" : undefined}
                 >
-                  <circle r={16} cy={20} fill="transparent" />
-                  <OrnamentShape style={o.style} color={o.color} weight={o.weight} />
+                  <circle r={20} cy={26} fill="transparent" />
+                  <OrnamentShape style={o.style} color={o.color} weight={o.weight} scale={1.3} />
                 </g>
               </g>
             </g>

@@ -5,12 +5,12 @@ export const STYLE_LABELS: Record<OrnamentStyle, string> = {
   ball: "Bauble",
   star: "Star",
   bell: "Bell",
-  candy: "Candy cane",
+  candy: "Swirl",
   heart: "Heart",
-  snowflake: "Snowflake",
+  snowflake: "Gem",
 };
 
-export const COLORS = ["#f4a6c1", "#e88fb0", "#c3b1e1", "#9cc5ec", "#8fd9b6", "#ffc8a2", "#ffe08a", "#ffffff"];
+export const COLORS = ["#c94c4c", "#e07a8a", "#f2a7b5", "#4f8a63", "#8fb9a8", "#d9a441", "#9cc5ec", "#c3b1e1"];
 
 export type Ornament = {
   id: string;

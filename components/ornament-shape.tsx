@@ -1,6 +1,10 @@
 import type { OrnamentStyle } from "@/lib/ornaments";
 
-// Drawn with the hang point at (0,0); the ornament hangs below on a string.
+const GOLD = "#d9a441";
+const GOLD_DARK = "#b9822a";
+const CREAM = "#fdf3e7";
+
+// Faceted vintage glass ornaments. Hang point at (0,0); body hangs below.
 export function OrnamentShape({
   style,
   color,
@@ -12,77 +16,77 @@ export function OrnamentShape({
   weight?: number;
   scale?: number;
 }) {
-  const len = 6 + weight * 7; // heavier wishes hang lower
+  const len = 4 + weight * 6; // heavier wishes hang lower
   return (
     <g transform={`scale(${scale})`}>
-      <line x1={0} y1={0} x2={0} y2={len} stroke="#b8a2d9" strokeWidth={1} opacity={0.9} />
-      <g transform={`translate(0, ${len})`}>{shape(style, color)}</g>
+      <line x1={0} y1={0} x2={0} y2={len} stroke={GOLD_DARK} strokeWidth={0.8} />
+      <g transform={`translate(0, ${len})`}>
+        <circle cx={0} cy={0} r={2.2} fill="none" stroke={GOLD} strokeWidth={1.2} />
+        <path d="M-4,2 L4,2 L5,6 L-5,6 Z" fill={GOLD} />
+        <path d="M0,2 L4,2 L5,6 L0,6 Z" fill={GOLD_DARK} />
+        <g transform="translate(0, 6)">{body(style, color)}</g>
+      </g>
     </g>
   );
 }
 
-function shape(style: OrnamentStyle, color: string) {
+// right-half shade gives the faceted look
+const shade = { fill: "#000", opacity: 0.14 };
+
+function body(style: OrnamentStyle, c: string) {
   switch (style) {
     case "ball":
       return (
         <g>
-          <rect x={-3} y={-1} width={6} height={4} rx={1} fill="#d4af37" />
-          <circle cx={0} cy={13} r={11} fill={color} />
-          <circle cx={-4} cy={9} r={3} fill="#fff" opacity={0.45} />
+          <path d="M0,0 L9,3 L13,11 L13,17 L9,25 L0,28 L-9,25 L-13,17 L-13,11 L-9,3 Z" fill={c} />
+          <path d="M-13,10 L13,10 L13,18 L-13,18 Z" fill={CREAM} opacity={0.9} />
+          <path d="M0,10 L13,10 L13,18 L0,18 Z" fill={c} opacity={0.35} />
+          <polygon points="0,10.5 1.6,13 4,14 1.6,15 0,17.5 -1.6,15 -4,14 -1.6,13" fill={c} />
+          <path d="M0,0 L9,3 L13,11 L13,17 L9,25 L0,28 Z" {...shade} />
         </g>
       );
     case "star":
       return (
-        <polygon
-          points="0,0 3.5,8 12,8.5 5.5,14 7.5,22.5 0,18 -7.5,22.5 -5.5,14 -12,8.5 -3.5,8"
-          fill={color}
-          stroke="#fff6"
-          strokeWidth={0.8}
-        />
+        <g>
+          <polygon points="0,0 4.5,9 14,10 7,16.5 9,26 0,21 -9,26 -7,16.5 -14,10 -4.5,9" fill={c} />
+          <path d="M0,4 L0,20 M-6,12 L6,12 M-4,8 L4,16 M4,8 L-4,16" stroke={CREAM} strokeWidth={1} opacity={0.85} />
+          <polygon points="0,0 4.5,9 14,10 7,16.5 9,26 0,21" {...shade} />
+        </g>
       );
     case "bell":
       return (
         <g>
-          <path d="M0,0 C-8,2 -9,10 -10,18 L-12,21 L12,21 L10,18 C9,10 8,2 0,0 Z" fill={color} />
-          <circle cx={0} cy={23} r={2.5} fill="#d4af37" />
-          <path d="M-5,6 C-6,10 -6,14 -7,17" stroke="#fff" strokeOpacity={0.45} strokeWidth={1.5} fill="none" />
+          <path d="M-6,0 L6,0 L9,14 L14,22 L-14,22 L-9,14 Z" fill={c} />
+          <path d="M-8,8 L8,8 L9,12 L-9,12 Z" fill={CREAM} opacity={0.9} />
+          <path d="M-12,18 L12,18 L14,22 L-14,22 Z" fill={CREAM} opacity={0.6} />
+          <circle cx={0} cy={24.5} r={2.5} fill={GOLD} />
+          <path d="M0,0 L6,0 L9,14 L14,22 L0,22 Z" {...shade} />
         </g>
       );
-    case "candy":
+    case "candy": // onion swirl
       return (
         <g>
-          <path d="M3,26 L3,8 A6,6 0 0 0 -9,8" stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" />
-          <path
-            d="M3,26 L3,8 A6,6 0 0 0 -9,8"
-            stroke={color}
-            strokeWidth={5}
-            fill="none"
-            strokeLinecap="round"
-            strokeDasharray="3 3"
-          />
+          <path d="M0,0 C6,4 15,9 14,16 C13,22 5,24 0,30 C-5,24 -13,22 -14,16 C-15,9 -6,4 0,0 Z" fill={c} />
+          <path d="M-12,9 C-4,8 6,14 13,13 M-14,17 C-6,15 4,21 12,20 M-8,24 C-3,22 3,26 6,25"
+            stroke={CREAM} strokeWidth={2.4} fill="none" opacity={0.9} />
+          <path d="M0,0 C6,4 15,9 14,16 C13,22 5,24 0,30 Z" {...shade} />
         </g>
       );
     case "heart":
       return (
-        <path
-          d="M0,22 C-14,12 -13,2 -6,2 C-3,2 -1,4 0,6 C1,4 3,2 6,2 C13,2 14,12 0,22 Z"
-          fill={color}
-          stroke="#fff5"
-          strokeWidth={0.8}
-        />
+        <g>
+          <path d="M0,26 L-13,12 L-12,4 L-6,1 L0,6 L6,1 L12,4 L13,12 Z" fill={c} />
+          <path d="M0,10 L3,14 L0,19 L-3,14 Z" fill={CREAM} opacity={0.9} />
+          <path d="M0,26 L0,6 L6,1 L12,4 L13,12 Z" {...shade} />
+        </g>
       );
-    case "snowflake":
+    case "snowflake": // faceted gem / finial
       return (
-        <g stroke={color} strokeWidth={2} strokeLinecap="round" transform="translate(0,12)">
-          {[0, 60, 120].map((a) => (
-            <g key={a} transform={`rotate(${a})`}>
-              <line x1={0} y1={-11} x2={0} y2={11} />
-              <line x1={0} y1={-7} x2={-3} y2={-10} />
-              <line x1={0} y1={-7} x2={3} y2={-10} />
-              <line x1={0} y1={7} x2={-3} y2={10} />
-              <line x1={0} y1={7} x2={3} y2={10} />
-            </g>
-          ))}
+        <g>
+          <path d="M0,0 L10,8 L8,18 L0,32 L-8,18 L-10,8 Z" fill={c} />
+          <path d="M-10,8 L10,8 L0,18 Z" fill={CREAM} opacity={0.75} />
+          <path d="M-8,18 L8,18 L0,32 Z" fill="#000" opacity={0.08} />
+          <path d="M0,0 L10,8 L8,18 L0,32 Z" {...shade} />
         </g>
       );
   }

@@ -102,3 +102,6 @@
 
 .snow span:nth-child(3n) { background: #f4a6c1; }
 .snow span:nth-child(3n+1) { background: #9cc5ec; }
+
+.wish-pop { animation: wishpop .45s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes wishpop { from { transform: scale(.6) rotate(-6deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
