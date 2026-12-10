@@ -1,0 +1,102 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+// default unlock: Dec 24, 18:00 local time (this year, or next if passed)
+function defaultUnlock() {
+  const now = new Date();
+  const d = new Date(now.getFullYear(), 11, 24, 18, 0);
+  if (d < now) d.setFullYear(d.getFullYear() + 1);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+export default function NewTreePage() {
+  const router = useRouter();
+  const [recipient, setRecipient] = useState("");
+  const [unlockAt, setUnlockAt] = useState(defaultUnlock);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    const supabase = createClient();
+    const { data, error } = await supabase
+      .from("trees")
+      .insert({
+        recipient_name: recipient.trim(),
+        unlock_at: new Date(unlockAt).toISOString(),
+      })
+      .select("id")
+      .single();
+    if (error) {
+      setError(error.message);
+      setLoading(false);
+      return;
+    }
+    router.push(`/t/${data.id}`);
+  }
+
+  return (
+    <main className="min-h-screen flex items-center justify-center p-6 bg-[#0b1530] text-[#fdf6e3]">
+      <form
+        onSubmit={onSubmit}
+        className="w-full max-w-md flex flex-col gap-6 rounded-2xl border border-[#d4af37]/30 bg-[#0f1f45]/80 p-8 shadow-2xl"
+      >
+        <div className="text-center">
+          <div className="text-5xl mb-2">🎄</div>
+          <h1 className="text-3xl font-bold">Start a Wish Tree</h1>
+          <p className="mt-2 text-sm text-[#fdf6e3]/70">
+            Friends and family hang wishes for someone you love. They open
+            them all at the moment you choose.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="recipient">Who is this tree for?</Label>
+          <Input
+            id="recipient"
+            required
+            maxLength={40}
+            placeholder="Mom, Ana, Grandpa Joe…"
+            value={recipient}
+            onChange={(e) => setRecipient(e.target.value)}
+            className="bg-[#0b1530] border-[#d4af37]/40 text-[#fdf6e3]"
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="unlock">When can they open it?</Label>
+          <Input
+            id="unlock"
+            type="datetime-local"
+            required
+            value={unlockAt}
+            onChange={(e) => setUnlockAt(e.target.value)}
+            className="bg-[#0b1530] border-[#d4af37]/40 text-[#fdf6e3] [color-scheme:dark]"
+          />
+          <p className="text-xs text-[#fdf6e3]/60">
+            Wishes stay wrapped until then — even for you.
+          </p>
+        </div>
+
+        {error && <p className="text-sm text-red-400">{error}</p>}
+
+        <Button
+          type="submit"
+          disabled={loading}
+          className="bg-[#c0392b] hover:bg-[#a93226] text-white text-base h-11"
+        >
+          {loading ? "Planting your tree…" : "Plant the tree 🌲"}
+        </Button>
+      </form>
+    </main>
+  );
+}
